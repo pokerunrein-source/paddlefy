@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>PaddleFy – Tu app de pádel</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<!-- ═══════════════════════ AUTH SCREEN ═══════════════════════ -->
+<div id="auth-screen" class="screen active">
+  <div class="auth-bg">
+    <div class="auth-overlay"></div>
+    <div class="auth-container">
+      <div class="auth-logo">
+        <div class="logo-ball">🎾</div>
+        <h1>PaddleFy</h1>
+        <p>Encuentra tu pareja perfecta de pádel</p>
+      </div>
+
+      <!-- Login -->
+      <div id="login-form" class="auth-card">
+        <h2>Bienvenido de vuelta</h2>
+        <div class="form-group">
+          <i class="fas fa-envelope"></i>
+          <input type="email" id="login-email" placeholder="Email" value="carlos@paddlematch.es">
+        </div>
+        <div class="form-group">
+          <i class="fas fa-lock"></i>
+          <input type="password" id="login-password" placeholder="Contraseña" value="••••••••">
+        </div>
+        <button class="btn-primary btn-full" onclick="login()">Entrar al juego</button>
+        <div class="auth-divider"><span>o continúa con</span></div>
+        <div class="social-row">
+          <button class="btn-social" onclick="login()"><i class="fab fa-google"></i> Google</button>
+          <button class="btn-social" onclick="login()"><i class="fab fa-apple"></i> Apple</button>
+        </div>
+        <p class="auth-switch">¿Sin cuenta? <a onclick="showRegister()">Regístrate gratis</a></p>
+      </div>
+
+      <!-- Register -->
+      <div id="register-form" class="auth-card hidden">
+        <h2>Crea tu perfil</h2>
+        <div class="form-group">
+          <i class="fas fa-user"></i>
+          <input type="text" placeholder="Nombre completo">
+        </div>
+        <div class="form-group">
+          <i class="fas fa-envelope"></i>
+          <input type="email" placeholder="Email">
+        </div>
+        <div class="form-group">
+          <i class="fas fa-lock"></i>
+          <input type="password" placeholder="Contraseña">
+        </div>
+        <div class="form-group">
+          <i class="fas fa-chart-bar"></i>
+          <select>
+            <option value="">Nivel de juego</option>
+            <option value="iniciacion">Iniciación</option>
+            <option value="medio">Nivel Medio</option>
+            <option value="avanzado">Avanzado</option>
+            <option value="competicion">Competición</option>
+          </select>
+        </div>
+        <button class="btn-primary btn-full" onclick="login()">Crear cuenta</button>
+        <p class="auth-switch">¿Ya tienes cuenta? <a onclick="showLogin()">Inicia sesión</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ MAIN APP ═══════════════════════ -->
+<div id="app-screen" class="screen">
+
+  <!-- Top Header -->
+  <header class="app-header">
+    <div class="header-brand">
+      <span class="brand-ball">🎾</span>
+      <span class="brand-name">PaddleFy</span>
+    </div>
+    <div class="header-actions">
+      <button class="hdr-btn" onclick="showNotifications()">
+        <i class="fas fa-bell"></i>
+        <span class="dot-badge" id="notif-badge"></span>
+      </button>
+      <button class="hdr-btn avatar-btn" onclick="navigate('profile')">
+        <img id="header-avatar" src="" alt="yo" class="hdr-avatar">
+      </button>
+    </div>
+  </header>
+
+  <!-- ── Main Content ── -->
+  <main class="app-main">
+
+    <!-- ▸ HOME -->
+    <div id="view-home" class="view active">
+      <div class="view-scroll">
+
+        <div class="home-hero">
+          <div>
+            <p class="hero-sub">Hola de nuevo,</p>
+            <h2 class="hero-name" id="user-greeting">Carlos 👋</h2>
+            <p class="hero-loc" id="hero-location"><i class="fas fa-location-dot"></i> Madrid, España &nbsp;·&nbsp; <span class="radar-dot"></span> Buscando...</p>
+          </div>
+          <div class="level-pill" id="hero-level">Nivel Medio</div>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-row">
+          <div class="stat-card">
+            <div class="stat-num" id="st-matches">31</div>
+            <div class="stat-lbl">Partidos</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num" id="st-wins">18</div>
+            <div class="stat-lbl">Victorias</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num" id="st-rank">#142</div>
+            <div class="stat-lbl">Ranking</div>
+          </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="section-block">
+          <div class="section-hdr"><h3>Acción rápida</h3></div>
+          <div class="quick-grid">
+            <button class="qa-card" onclick="navigate('explore')">
+              <div class="qa-icon" style="background:linear-gradient(135deg,#667eea,#764ba2)"><i class="fas fa-heart"></i></div>
+              <span>Buscar pareja</span>
+            </button>
+            <button class="qa-card" onclick="navigate('courts')">
+              <div class="qa-icon" style="background:linear-gradient(135deg,#f093fb,#f5576c)"><i class="fas fa-location-dot"></i></div>
+              <span>Ver canchas</span>
+            </button>
+            <button class="qa-card" onclick="navigate('matches')">
+              <div class="qa-icon" style="background:linear-gradient(135deg,#4facfe,#00f2fe)"><i class="fas fa-trophy"></i></div>
+              <span>Mis partidos</span>
+            </button>
+            <button class="qa-card" onclick="navigate('matches')">
+              <div class="qa-icon" style="background:linear-gradient(135deg,#43e97b,#38f9d7)"><i class="fas fa-calendar-plus"></i></div>
+              <span>Agendar</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Nearby Players -->
+        <div class="section-block">
+          <div class="section-hdr">
+            <h3>Jugadores cerca</h3>
+            <button class="see-all" onclick="navigate('explore')">Ver todos <i class="fas fa-chevron-right"></i></button>
+          </div>
+          <div class="h-scroll" id="home-players"></div>
+        </div>
+
+        <!-- Nearby Courts -->
+        <div class="section-block">
+          <div class="section-hdr">
+            <h3>Canchas disponibles</h3>
+            <button class="see-all" onclick="navigate('courts')">Ver todas <i class="fas fa-chevron-right"></i></button>
+          </div>
+          <div class="h-scroll" id="home-courts"></div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ▸ EXPLORE (SWIPE) -->
+    <div id="view-explore" class="view">
+      <div class="view-scroll no-scroll-x">
+
+        <div class="explore-hdr">
+          <div>
+            <h2>Encuentra pareja</h2>
+            <p class="sub-text" id="explore-count">8 jugadores cerca de ti</p>
+          </div>
+          <button class="filter-btn" onclick="showFilters()"><i class="fas fa-sliders"></i></button>
+        </div>
+
+        <div class="chips-row">
+          <button class="chip active" onclick="filterLevel(this,'all')">Todos</button>
+          <button class="chip" onclick="filterLevel(this,'iniciacion')">Iniciación</button>
+          <button class="chip" onclick="filterLevel(this,'medio')">Medio</button>
+          <button class="chip" onclick="filterLevel(this,'avanzado')">Avanzado</button>
+        </div>
+
+        <div class="swipe-area">
+          <div class="cards-stack" id="cards-stack">
+            <!-- rendered by JS -->
+          </div>
+          <div class="no-cards hidden" id="no-cards">
+            <div class="empty-icon">🎾</div>
+            <h3>¡Has visto todos!</h3>
+            <p>No quedan más jugadores. Vuelve más tarde o amplía tu radio.</p>
+            <button class="btn-primary" onclick="resetCards()">Recargar jugadores</button>
+          </div>
+        </div>
+
+        <div class="swipe-btns" id="swipe-btns">
+          <button class="sw-btn sw-no"    onclick="doSwipe('left')"><i class="fas fa-times"></i></button>
+          <button class="sw-btn sw-super" onclick="doSwipe('super')"><i class="fas fa-star"></i></button>
+          <button class="sw-btn sw-yes"   onclick="doSwipe('right')"><i class="fas fa-heart"></i></button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ▸ COURTS -->
+    <div id="view-courts" class="view">
+      <div class="view-scroll">
+
+        <div class="courts-hdr">
+          <div>
+            <h2>Canchas cerca</h2>
+            <p class="sub-text">5 canchas encontradas</p>
+          </div>
+          <div class="view-toggle">
+            <button class="tgl active" id="tgl-list" onclick="toggleView('list')"><i class="fas fa-list"></i></button>
+            <button class="tgl" id="tgl-map" onclick="toggleView('map')"><i class="fas fa-map"></i></button>
+          </div>
+        </div>
+
+        <div class="search-wrap">
+          <i class="fas fa-magnifying-glass"></i>
+          <input type="text" placeholder="Buscar por nombre o barrio..." oninput="searchCourts(this.value)" id="court-search">
+        </div>
+
+        <!-- Map view -->
+        <div id="map-view" class="map-container hidden">
+          <div class="map-bg">
+            <div class="map-grid"></div>
+            <div id="map-pins-container"></div>
+            <div class="map-label">📍 Tu ubicación – Madrid Centro</div>
+          </div>
+        </div>
+
+        <div id="courts-list" class="courts-list"></div>
+
+      </div>
+    </div>
+
+    <!-- ▸ MATCHES -->
+    <div id="view-matches" class="view">
+      <div class="view-scroll">
+        <div class="matches-hdr">
+          <h2>Mis partidos</h2>
+        </div>
+        <div class="tab-bar">
+          <button class="tab active" onclick="switchTab(this,'upcoming')">Próximos</button>
+          <button class="tab" onclick="switchTab(this,'pending')">Pendientes <span class="tab-badge" id="pending-badge">2</span></button>
+          <button class="tab" onclick="switchTab(this,'history')">Historial</button>
+        </div>
+        <div id="tab-upcoming" class="tab-pane active"></div>
+        <div id="tab-pending" class="tab-pane"></div>
+        <div id="tab-history" class="tab-pane"></div>
+      </div>
+    </div>
+
+    <!-- ▸ PROFILE -->
+    <div id="view-profile" class="view">
+      <div class="view-scroll">
+        <div class="profile-top">
+          <div class="prof-avatar-wrap">
+            <img id="prof-avatar" src="" alt="yo" class="prof-avatar">
+            <button class="edit-avatar"><i class="fas fa-camera"></i></button>
+          </div>
+          <h2 id="prof-name"></h2>
+          <p class="prof-loc"><i class="fas fa-location-dot"></i> Madrid, España</p>
+          <div class="level-pill lg" id="prof-level"></div>
+        </div>
+
+        <div class="prof-stats">
+          <div class="ps"><div class="ps-n" id="ps-matches">31</div><div class="ps-l">Partidos</div></div>
+          <div class="ps"><div class="ps-n" id="ps-wins">18</div><div class="ps-l">Victorias</div></div>
+          <div class="ps"><div class="ps-n" id="ps-rank">#142</div><div class="ps-l">Ranking</div></div>
+        </div>
+
+        <div class="prof-section">
+          <h3>Sobre mí</h3>
+          <p id="prof-bio">Jugador de pádel apasionado. Me encanta jugar los fines de semana y conocer gente nueva en la pista.</p>
+        </div>
+
+        <div class="prof-section">
+          <h3>Preferencias de juego</h3>
+          <div class="prefs-grid">
+            <div class="pref"><i class="fas fa-clock"></i><span>Mañanas y tardes</span></div>
+            <div class="pref"><i class="fas fa-calendar-week"></i><span>Fines de semana</span></div>
+            <div class="pref"><i class="fas fa-location-dot"></i><span>Radio de 5 km</span></div>
+            <div class="pref"><i class="fas fa-users"></i><span>Dobles</span></div>
+          </div>
+        </div>
+
+        <div class="prof-section">
+          <h3>Disponibilidad semanal</h3>
+          <div class="avail-grid">
+            <div class="avail-col"><span class="day-label">L</span><div class="slot on"></div><div class="slot"></div><div class="slot on"></div></div>
+            <div class="avail-col"><span class="day-label">M</span><div class="slot"></div><div class="slot on"></div><div class="slot"></div></div>
+            <div class="avail-col"><span class="day-label">X</span><div class="slot on"></div><div class="slot on"></div><div class="slot"></div></div>
+            <div class="avail-col"><span class="day-label">J</span><div class="slot"></div><div class="slot"></div><div class="slot on"></div></div>
+            <div class="avail-col"><span class="day-label">V</span><div class="slot on"></div><div class="slot on"></div><div class="slot on"></div></div>
+            <div class="avail-col"><span class="day-label">S</span><div class="slot on"></div><div class="slot on"></div><div class="slot on"></div></div>
+            <div class="avail-col"><span class="day-label">D</span><div class="slot on"></div><div class="slot"></div><div class="slot on"></div></div>
+          </div>
+          <div class="avail-legend"><span class="slot on sm"></span>Disponible <span class="slot sm" style="margin-left:12px"></span>Ocupado</div>
+        </div>
+
+        <div class="prof-section">
+          <button class="btn-outline full" onclick="alert('Editar perfil (próximamente)')"><i class="fas fa-pen"></i> Editar perfil</button>
+          <button class="btn-outline full danger" onclick="logout()" style="margin-top:10px"><i class="fas fa-right-from-bracket"></i> Cerrar sesión</button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Bottom Nav -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-view="home" onclick="navigate('home')">
+      <i class="fas fa-house"></i><span>Inicio</span>
+    </button>
+    <button class="nav-btn" data-view="explore" onclick="navigate('explore')">
+      <i class="fas fa-heart"></i><span>Explorar</span>
+    </button>
+    <button class="nav-btn" data-view="courts" onclick="navigate('courts')">
+      <i class="fas fa-location-dot"></i><span>Canchas</span>
+    </button>
+    <button class="nav-btn" data-view="matches" onclick="navigate('matches')">
+      <i class="fas fa-trophy"></i><span>Partidos</span>
+      <span class="nav-badge hidden" id="nav-badge">2</span>
+    </button>
+    <button class="nav-btn" data-view="profile" onclick="navigate('profile')">
+      <i class="fas fa-user"></i><span>Perfil</span>
+    </button>
+  </nav>
+
+</div>
+
+<!-- ═══════════════════════ CHAT MODAL ═══════════════════════ -->
+<div id="chat-modal" class="overlay hidden">
+  <div class="chat-panel">
+    <div class="chat-head">
+      <button class="back-icon" onclick="closeChat()"><i class="fas fa-chevron-left"></i></button>
+      <div class="chat-peer">
+        <div id="chat-peer-single" class="chat-peer-inner">
+          <img id="chat-peer-avatar" src="" alt="" class="chat-peer-img">
+          <div>
+            <div class="chat-peer-name" id="chat-peer-name"></div>
+            <div class="chat-peer-status"><span class="green-dot"></span> En línea</div>
+          </div>
+        </div>
+        <div id="chat-peer-group" class="chat-peer-inner hidden">
+          <div class="group-avs" id="group-avs"></div>
+          <div>
+            <div class="chat-peer-name" id="chat-group-name">Partido grupal</div>
+            <div class="chat-peer-status"><span class="green-dot"></span> Grupo activo</div>
+          </div>
+        </div>
+      </div>
+      <div class="chat-head-right">
+        <button onclick="openScheduler()"><i class="fas fa-calendar-plus"></i></button>
+        <button onclick="toggleInfo()"><i class="fas fa-circle-info"></i></button>
+      </div>
+    </div>
+
+    <div class="chat-messages" id="chat-messages"></div>
+
+    <div class="scheduler-card hidden" id="scheduler">
+      <div class="sched-title"><i class="fas fa-calendar-check"></i> Proponer partido</div>
+      <div class="sched-fields">
+        <select id="sched-date">
+          <option>Mañana, Sáb 10 May</option>
+          <option>Dom 11 Mayo</option>
+          <option>Lun 12 Mayo</option>
+          <option>Mar 13 Mayo</option>
+        </select>
+        <select id="sched-time">
+          <option>09:00</option><option>10:00</option><option>11:00</option>
+          <option>17:00</option><option>18:00</option><option>19:00</option><option>20:00</option>
+        </select>
+        <select id="sched-court">
+          <option>Club Pádel Madrid Centro</option>
+          <option>PadelMax Retiro</option>
+          <option>Sport Center Chamberí</option>
+        </select>
+      </div>
+      <div class="sched-actions">
+        <button class="btn-sm ghost" onclick="closeScheduler()">Cancelar</button>
+        <button class="btn-sm green" onclick="sendProposal()"><i class="fas fa-paper-plane"></i> Enviar</button>
+      </div>
+    </div>
+
+    <div class="chat-input-row">
+      <button class="chat-ico-btn"><i class="fas fa-paperclip"></i></button>
+      <input type="text" id="chat-input" placeholder="Escribe un mensaje..." onkeydown="chatKeydown(event)">
+      <button class="send-btn" onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ MATCH CELEBRATION ═══════════════════════ -->
+<div id="match-boom" class="overlay hidden">
+  <div class="boom-content">
+    <div class="boom-confetti" id="confetti-container"></div>
+    <div class="boom-card">
+      <div class="boom-avatars">
+        <img id="boom-my-av" src="" alt="" class="boom-av">
+        <div class="boom-heart"><i class="fas fa-table-tennis-paddle-ball"></i></div>
+        <img id="boom-their-av" src="" alt="" class="boom-av">
+      </div>
+      <div class="boom-badge" id="boom-badge-text">¡ES UN MATCH! 🎾</div>
+      <h2 id="boom-title">¡Perfecto!</h2>
+      <p id="boom-desc">Tú y <strong id="boom-name"></strong> queréis jugar juntos</p>
+      <button class="btn-primary btn-lg" id="boom-chat-btn" onclick="openChatFromBoom()"><i class="fas fa-comments"></i> Chatear ahora</button>
+      <button class="btn-ghost" onclick="closeBoom()">Seguir explorando</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ FILTER MODAL ═══════════════════════ -->
+<div id="filter-modal" class="overlay hidden" onclick="filterOverlayClick(event)">
+  <div class="filter-sheet">
+    <div class="sheet-handle"></div>
+    <div class="filter-head">
+      <h3>Filtrar jugadores</h3>
+      <button onclick="closeFilters()"><i class="fas fa-xmark"></i></button>
+    </div>
+    <div class="filter-body">
+      <div class="f-section">
+        <label>Distancia máxima: <strong id="dist-val">10</strong> km</label>
+        <input type="range" min="1" max="20" value="10" class="slider" id="dist-slider" oninput="document.getElementById('dist-val').textContent=this.value">
+      </div>
+      <div class="f-section">
+        <label>Nivel de juego</label>
+        <div class="check-grid">
+          <label class="chk"><input type="checkbox" checked> Iniciación</label>
+          <label class="chk"><input type="checkbox" checked> Nivel Medio</label>
+          <label class="chk"><input type="checkbox" checked> Avanzado</label>
+          <label class="chk"><input type="checkbox"> Competición</label>
+        </div>
+      </div>
+      <div class="f-section">
+        <label>Disponibilidad</label>
+        <div class="check-grid">
+          <label class="chk"><input type="checkbox" checked> Mañanas</label>
+          <label class="chk"><input type="checkbox" checked> Tardes</label>
+          <label class="chk"><input type="checkbox"> Noches</label>
+          <label class="chk"><input type="checkbox" checked> Fines de semana</label>
+        </div>
+      </div>
+    </div>
+    <div class="filter-foot">
+      <button class="btn-outline" onclick="resetFilters()">Limpiar todo</button>
+      <button class="btn-primary" onclick="applyFilters()">Aplicar filtros</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ NOTIFICATION TOAST ═══════════════════════ -->
+<div id="toast" class="toast hidden"></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
